@@ -206,7 +206,7 @@
         <table class="form-table">
             <tr>
                 <td><label>KODE PENDAFTARAN</label></td>
-                <td><input type="text" id="kodePendaftaran" placeholder="A2-101-9" readonly></td>
+                <td><input type="text" id="kodePendaftaran" placeholder="Contoh: A2-101-9" readonly></td>
             </tr>
             <tr>
                 <td><label>NAMA PENDAFTAR</label></td>
@@ -252,9 +252,10 @@
                 <td><label>TEMPAT TES</label></td>
                 <td>
                     <select id="tempatTes">
-                        <option value="">-- Pilih --</option>
+                        <option value="">-- Pilih Tempat Tes --</option>
                         <option value="A">A - Gedung A</option>
                         <option value="B">B - Gedung B</option>
+                        <option value="V">V - Viktor</option>
                     </select>
                 </td>
             </tr>
@@ -262,7 +263,7 @@
                 <td><label>GELOMBANG</label></td>
                 <td>
                     <select id="gelombang">
-                        <option value="">-- Pilih --</option>
+                        <option value="">-- Pilih Gelombang --</option>
                         <option value="1">1</option>
                         <option value="2">2</option>
                         <option value="3">3</option>
@@ -349,43 +350,52 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // VALIDASI
         if (!nama) {
-            alert('NAMA PENDAFTAR harus diisi!');
+            alert('❌ NAMA PENDAFTAR harus diisi!');
+            document.getElementById('nama').focus();
             return;
         }
         if (!jkRadio) {
-            alert('JENIS KELAMIN harus dipilih!');
+            alert('❌ JENIS KELAMIN harus dipilih!');
             return;
         }
         if (!tempatLahir) {
-            alert('TEMPAT LAHIR harus diisi!');
+            alert('❌ TEMPAT LAHIR harus diisi!');
+            document.getElementById('tempatLahir').focus();
             return;
         }
         if (!tanggalLahir) {
-            alert('TANGGAL LAHIR harus diisi!');
+            alert('❌ TANGGAL LAHIR harus diisi!');
+            document.getElementById('tanggalLahir').focus();
             return;
         }
         if (!pekerjaanOrtu) {
-            alert('PEKERJAAN ORANG TUA harus diisi!');
+            alert('❌ PEKERJAAN ORANG TUA harus diisi!');
+            document.getElementById('pekerjaanOrtu').focus();
             return;
         }
         if (!tempatTes) {
-            alert('TEMPAT TES harus dipilih!');
+            alert('❌ TEMPAT TES harus dipilih!');
+            document.getElementById('tempatTes').focus();
             return;
         }
         if (!gelombang) {
-            alert('GELOMBANG harus dipilih!');
+            alert('❌ GELOMBANG harus dipilih!');
+            document.getElementById('gelombang').focus();
             return;
         }
         if (!nilaiMat || nilaiMat < 0 || nilaiMat > 100) {
-            alert('NILAI MATEMATIKA harus diisi (0-100)!');
+            alert('❌ NILAI MATEMATIKA harus diisi (0-100)!');
+            document.getElementById('nilaiMat').focus();
             return;
         }
         if (!nilaiInggris || nilaiInggris < 0 || nilaiInggris > 100) {
-            alert('NILAI BAHASA INGGRIS harus diisi (0-100)!');
+            alert('❌ NILAI BAHASA INGGRIS harus diisi (0-100)!');
+            document.getElementById('nilaiInggris').focus();
             return;
         }
         if (!nilaiUmum || nilaiUmum < 0 || nilaiUmum > 100) {
-            alert('NILAI PENGETAHUAN UMUM harus diisi (0-100)!');
+            alert('❌ NILAI PENGETAHUAN UMUM harus diisi (0-100)!');
+            document.getElementById('nilaiUmum').focus();
             return;
         }
         
@@ -411,8 +421,15 @@ document.addEventListener('DOMContentLoaded', function() {
         var tahun = tgl.getFullYear();
         var ttl = tempatLahir + ", " + hari + " " + bulanStr + " " + tahun;
         
-        // Nama gedung
-        var namaGedung = tempatTes === 'A' ? 'Gedung A' : 'Gedung B';
+        // Nama gedung - SUDAH DIPERBAIKI (3 GEDUNG)
+        var namaGedung = '';
+        if (tempatTes === 'A') {
+            namaGedung = 'Gedung A';
+        } else if (tempatTes === 'B') {
+            namaGedung = 'Gedung B';
+        } else if (tempatTes === 'V') {
+            namaGedung = 'Viktor';
+        }
         
         // Hitung rata-rata
         var rataRata = (mat + inggris + umum) / 3;
@@ -448,7 +465,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Reset form
         resetFormInput();
         
-        alert('Data berhasil disimpan!\nKode: ' + kodePendaftaran);
+        alert('✅ Data berhasil disimpan!\n\n📋 Kode Pendaftaran: ' + kodePendaftaran + '\n🏫 Tempat Tes: ' + namaGedung + '\n📊 Rata-rata: ' + rataRata.toFixed(2) + '\n📌 Keterangan: ' + keterangan);
     }
     
     // Fungsi render tabel
@@ -524,6 +541,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Pasang event listener
     btnSimpan.addEventListener('click', simpanData);
     btnReset.addEventListener('click', resetAll);
+    
+    // Debug
+    console.log('✅ Aplikasi Pendaftaran siap!');
+    console.log('🏫 Gedung tersedia: A (Gedung A), B (Gedung B), V (Viktor)');
     
 });
 </script>
